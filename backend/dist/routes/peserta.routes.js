@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const peserta_controller_1 = require("../controllers/peserta.controller");
+const router = (0, express_1.Router)();
+router.get('/', peserta_controller_1.getAllPeserta);
+router.post('/', peserta_controller_1.createPeserta);
+router.put('/:id', peserta_controller_1.updatePeserta);
+router.delete('/:id', peserta_controller_1.deletePeserta);
+exports.default = router;

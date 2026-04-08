@@ -1,0 +1,38 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Jurusan {
+  kd_jurusan  String        @id
+  nm_jurusan  String
+  durasi      String
+  biaya       Int
+  peserta     Peserta[]
+  pendaftaran Pendaftaran[]
+}
+
+model Peserta {
+  id_peserta  Int           @id @default(autoincrement())
+  kd_jurusan  String
+  nm_peserta  String
+  jekel       String
+  alamat      String
+  no_hp       String
+  jurusan     Jurusan       @relation(fields: [kd_jurusan], references: [kd_jurusan])
+  pendaftaran Pendaftaran[]
+}
+
+model Pendaftaran {
+  id_daftar  Int       @id @default(autoincrement())
+  id_peserta Int
+  kd_jurusan String
+  tgl_daftar DateTime  @default(now())
+  status     String    @default("Aktif")
+  peserta    Peserta   @relation(fields: [id_peserta], references: [id_peserta])
+  jurusan    Jurusan   @relation(fields: [kd_jurusan], references: [kd_jurusan])
+}

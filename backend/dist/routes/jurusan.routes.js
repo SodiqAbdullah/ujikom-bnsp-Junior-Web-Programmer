@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const jurusan_controller_1 = require("../controllers/jurusan.controller");
+const router = (0, express_1.Router)();
+router.get('/', jurusan_controller_1.getAllJurusan);
+router.post('/', jurusan_controller_1.createJurusan);
+router.put('/:kd_jurusan', jurusan_controller_1.updateJurusan);
+router.delete('/:kd_jurusan', jurusan_controller_1.deleteJurusan);
+exports.default = router;
